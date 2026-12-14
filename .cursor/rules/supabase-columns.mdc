@@ -1,0 +1,30 @@
+---
+description: Nomes de tabelas e colunas com hífen, iguais ao app Flutter
+globs: src/data/**/*.ts,src/types.ts
+alwaysApply: false
+---
+
+# Colunas do Supabase
+
+As tabelas são `product`, `app-transaction`, `customer`, `representative`, `product-group` e `product-subgroup`. Ordene listas por `created-at` e grupos por `name`. Grave e leia os nomes com hífen; não renomeie colunas no banco.
+
+```typescript
+// ❌ BAD — camelCase no PostgREST
+await supabase.from('products').insert({
+  costPrice: 10.5,
+  subCategory: 'Camisa',
+})
+
+// ✅ GOOD — mesmos campos do model Flutter
+await supabase.from('product').insert({
+  name: 'Camisa',
+  category: 'Roupas',
+  'sub-category': 'Camisa',
+  'cost-price': 10.5,
+  'final-price': 25,
+  'last-purchase-date': '2026-12-14',
+  'stock-quantity': 8,
+})
+```
+
+Outros campos: `contact-number`, `total-spent`, `store-name`, `rep-name`, `entity-name`, `total-value`, `item-count`, `group-id`. Categoria e subcategoria de produto são o nome, não o id. Data é o dia local `YYYY-MM-DD`. Nome duplicado em grupo (`23505`) vira "Já existe um cadastro com esse nome."

@@ -1,0 +1,15 @@
+---
+description: Build estático para GitHub Pages, com base path e fallback de SPA
+globs: vite.config.ts,.github/workflows/**/*.yml
+alwaysApply: false
+---
+
+# GitHub Pages
+
+O site é uma SPA estática. `npm run dev` e `npm run build` usam `base: '/'`. Só `vite build --mode pages` usa `base: '/onthebest-web/'`. Se o repositório tiver outro nome, mude `pagesBase` em `vite.config.ts`.
+
+No modo `pages`, o build deve falhar se faltarem `VITE_SUPABASE_URL` ou `VITE_SUPABASE_PUBLISHABLE_KEY`. Depois de gerar `dist`, copie `index.html` para `404.html` e crie `.nojekyll`, para o refresh de rota funcionar.
+
+O workflow publica com GitHub Actions em push para `main` ou `master`. Injete as duas variáveis a partir de Actions Variables, não de secrets de service role, e não faça commit do `.env`.
+
+O `basename` do React Router sai de `import.meta.env.BASE_URL`, sem barra final. Em dev ele fica ausente.

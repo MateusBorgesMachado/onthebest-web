@@ -1,0 +1,19 @@
+---
+description: Este site é a versão web do app Flutter de estoque e deve repetir o comportamento dele
+alwaysApply: true
+---
+
+# Paridade com o app Flutter
+
+O app de referência é `c:\Users\borge\Desktop\dev\projects\flutter\on_the_best_estoque`. Este site fala com o mesmo Supabase, sem backend próprio e sem login. A chave publicável fica em `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`. Nunca use a chave `service_role`.
+
+Implemente só o que uma tela do app realmente faz. Busca, filtro, conta, edição e WhatsApp existem como botão vazio no Flutter: não porte esses atalhos. Métodos `update*` dos controllers também não têm tela.
+
+- Estoque, representantes e clientes: listar, cadastrar e excluir.
+- Venda usa o nome do cliente; compra usa o nome da loja do representante.
+- Os itens da transação só calculam o total e a quantidade. Grave `type`, `entity-name`, `date`, `total-value` e `item-count`. Não altere estoque nem `total-spent`.
+- Status de cliente: Novo, Frequente, VIP.
+- Textos de interface e de confirmação em português, iguais aos do app.
+- Tema: fundo `#121212`, cartão `#1E1E1E`, destaque `#FFCC00`. Menu lateral no desktop e barra inferior abaixo de 800px.
+
+Ao testar no banco real, crie registros com nome óbvio de teste e apague somente esses. Não exclua clientes, produtos ou transações que já existiam.

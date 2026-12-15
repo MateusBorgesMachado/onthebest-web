@@ -1,0 +1,28 @@
+---
+description: Celular e computador usam o mesmo HTML, com layouts diferentes a partir de 800px
+globs: src/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# Layout diferente no celular e no computador
+
+Abaixo de 800px o site parece o app. A partir de 801px ele usa a largura da mesa. Um único HTML; o CSS troca a apresentação. Não duplique a lista só para o outro tamanho.
+
+No celular: cartões empilhados, formulário em uma coluna, botão principal do cabeçalho em largura total, diálogo encostado na base. A navegação é a barra inferior.
+
+No computador: menu lateral fixo. Estoque, vendas, clientes e histórico de compras são tabela (`.sheet`), com rolagem horizontal se as colunas não couberem. Representantes e grupos são grade. O perfil do cliente fica ao lado do histórico (`.detail`). A nova transação divide dados e itens em dois painéis (`.form-wide`). O diálogo fica centralizado e o botão do cabeçalho acompanha o texto.
+
+Só uma navegação fica visível. A outra usa `display: none`. O cabeçalho visual da tabela é `aria-hidden`; cada célula guarda o próprio rótulo, escondido no desktop.
+
+```css
+/* ❌ BAD — a mesma coluna estreita em qualquer largura */
+.page { max-width: 480px; }
+
+/* ✅ GOOD — cartão no celular, tabela a partir de 801px */
+.sheet-head { display: none; }
+@media (min-width: 801px) {
+  .sheet-head, .sheet-row { display: grid; grid-template-areas: none; }
+}
+```
+
+Ao mudar layout, confira os dois lados do corte de 800px. Uma captura só da aparência não basta.
